@@ -20,7 +20,14 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:5173", 
+      "http://localhost:8080",
+      "https://midlandrealestateservices.com",
+      "https://www.midlandrealestateservices.com",
+      process.env.CLIENT_ORIGIN
+    ].filter(Boolean),
     credentials: true,
   })
 );
